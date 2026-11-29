@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1711">
+  <meta name="description" content="This domain is reserved for Deer In A Box. Find my website, projects and social links here.">
+  <title>Saved for something new | Deer In A Box</title>
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <main>
+    <a class="brand" href="https://deerinabox.net/">deer in a box<span class="pixel-plus" aria-hidden="true"></span></a>
+    <div class="nyan-scene" aria-hidden="true">
+      <div class="nyan-stars"></div>
+      <div class="nyan-rig">
+        <svg class="nyan-trail" viewBox="0 0 728 91" preserveAspectRatio="none" shape-rendering="crispEdges" focusable="false"><defs><pattern id="nyan-stripes" width="104" height="91" patternUnits="userSpaceOnUse"><path fill="#ff0000" d="M0 0h52v14H0z M52 7h52v14H52z"/><path fill="#ff9900" d="M0 14h52v14H0z M52 21h52v14H52z"/><path fill="#ffff00" d="M0 28h52v14H0z M52 35h52v14H52z"/><path fill="#33ff00" d="M0 42h52v14H0z M52 49h52v14H52z"/><path fill="#0099ff" d="M0 56h52v14H0z M52 63h52v14H52z"/><path fill="#6633ff" d="M0 70h52v14H0z M52 77h52v14H52z"/></pattern></defs><rect class="stripe-scroll" width="832" height="91" fill="url(#nyan-stripes)"/></svg>
+        <img class="nyan-original" src="nyan-cat.gif" alt="">
+      </div>
+    </div>
+    <h1>Saved for<br><span>something new.</span></h1>
+    <p class="intro">Reserved for <strong>Deer In A Box.</strong></p>
+    <nav aria-label="Find Deer In A Box">
+      <a class="primary" href="https://deerinabox.net/">My website <span aria-hidden="true">↗</span></a>
+      <a href="https://guns.lol/DeerInABox">All my links <span aria-hidden="true">↗</span></a>
+      <a href="https://www.youtube.com/@DeerInABox">YouTube <span aria-hidden="true">↗</span></a>
+      <a href="https://modrinth.com/user/DeerInABox">Modrinth <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="contact" href="mailto:TheDeerInABox@gmail.com">TheDeerInABox@gmail.com</a>
+  </main>
+  <script>
+    // nyan.cat star timing: seven frames, four speeds, one tick per 150 ms.
+    const scene = document.querySelector('.nyan-scene');
+    const stars = scene.querySelector('.nyan-stars');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const active = [];
+    const dots = Array.from({length: 9}, (_, i) => '<i class="dot dot-' + (i+1) + '"></i>').join('');
+    function spawn(x) {
+      const el = document.createElement('span');
+      const frame = 1 + Math.floor(Math.random()*7);
+      el.className = 'star frame-' + frame;
+      el.style.left = x + 'px';
+      el.style.top = (12 + Math.random()*(scene.clientHeight-24)) + 'px';
+      el.innerHTML = dots;
+      stars.append(el);
+      active.push({el, x, frame, speed: 10*(1+Math.floor(Math.random()*4))});
+    }
+    for (let i=0; i<12; i++) spawn(i*scene.clientWidth/12);
+    setInterval(() => {
+      if (reduced.matches || document.hidden) return;
+      for (let i=active.length-1; i>=0; i--) {
+        const star = active[i];
+        star.x -= star.speed;
+        if (star.x < -20) { star.el.remove(); active.splice(i,1); continue; }
+        star.frame = star.frame%7 + 1;
+        star.el.className = 'star frame-' + star.frame;
+        star.el.style.left = star.x + 'px';
+      }
+      if (active.length < 15) spawn(scene.clientWidth + Math.random()*55);
+    },150);
+  </script>
+</body>
+</html>

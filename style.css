@@ -1,0 +1,111 @@
+:root{color-scheme:dark;--forest:#0c1711;--panel:#14271b;--lime:#a4cf6a;--cream:#f5edda;--moss:#65a34e;--amber:#eeb95c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--forest);color:var(--cream);font:16px/1.6 Arial,Helvetica,sans-serif;padding:40px 24px}
+a{color:inherit;text-decoration:none}
+main{position:relative;width:min(100%,680px);padding:28px 0}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.7px;margin-bottom:70px}
+.pixel-plus{display:inline-block;width:15px;height:15px;background:var(--lime);clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;color:var(--amber);margin:0 0 18px}
+h1{font-size:clamp(54px,12vw,104px);line-height:.98;letter-spacing:-.065em;margin:0;font-weight:900}
+h1 span{color:var(--lime)}
+.intro{margin:27px 0 32px;color:#b9c4b6}.intro strong{color:var(--cream);font-weight:400}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:14px 20px;border:1px solid #36503b;background:var(--panel);font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}
+nav a.primary{color:var(--forest);background:var(--lime);border-color:var(--lime)}
+nav a:hover{transform:translate(-3px,-3px);box-shadow:4px 4px var(--moss)}
+a:focus-visible{outline:3px solid var(--amber);outline-offset:5px}
+.contact{display:inline-block;margin-top:30px;font-size:13px;color:#b9c4b6;overflow-wrap:anywhere}.contact:hover{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* A little 2011 internet energy. */
+body{overflow-x:hidden;background:linear-gradient(135deg,#100e23,#0c1711 50%,#201329);background-size:200% 200%;animation:space-colors 18s ease-in-out infinite}
+main{z-index:1}h1{font-size:clamp(46px,9vw,83px)}h1 span{background:linear-gradient(90deg,#ffa8da,#eeb95c,#a4cf6a,#7ee9e3,#bab3ff,#ffa8da);background-size:300% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:rainbow-shift 9s linear infinite}
+nav a.primary{background:linear-gradient(110deg,#a4cf6a,#7ee9e3,#eeb95c,#ffa8da,#a4cf6a);background-size:300% 100%;animation:rainbow-shift 12s linear infinite;border-color:transparent}
+
+
+
+@keyframes rainbow-shift{to{background-position:300% 0}}
+@keyframes space-colors{50%{background-position:100% 100%}}
+@media(max-width:480px){h1{font-size:clamp(40px,12vw,60px)}}
+@media(prefers-reduced-motion:reduce){h1 span{background-position:50% 0}}
+
+
+
+/* The trail stays attached to Nyan Cat throughout the flight. */
+
+
+
+
+@media(max-width:480px){}
+@media(prefers-reduced-motion:reduce){}
+
+body{background:#003366;animation:none;isolation:isolate}
+main{position:relative;z-index:1}.brand{margin-bottom:24px}
+
+/* Nyan Cat sprite, rainbow palette and star frames from https://www.nyan.cat/.
+   The trail clips at the cat's body while its repeating tiles scroll behind it. */
+.nyan-scene{position:relative;height:180px;margin-bottom:32px;overflow:hidden;isolation:isolate}
+.nyan-rig{--cat-width:218px;position:absolute;left:clamp(32%,56%,calc(100% - var(--cat-width)));top:20px;width:var(--cat-width);z-index:1;animation:catani 1.7s infinite}
+.nyan-original{display:block;width:100%;height:auto;position:relative;z-index:1;image-rendering:pixelated}
+@keyframes catani{50%{transform:translateX(8px)}}
+.nyan-stars{position:absolute;inset:0}
+.nyan-stars .star{position:absolute;font-size:3px}
+.nyan-stars .dot{display:none;position:absolute;width:1em;height:1em;background:white}
+nav a{background:#082c4c;border-color:#49728a}.intro,.contact{color:#d0deeb}
+@media(max-width:480px){body{padding:24px}nav{grid-template-columns:1fr}.nyan-scene{height:140px;margin-bottom:24px}.nyan-rig{--cat-width:min(44vw,170px);left:48%;top:17px}}
+.nyan-stars .star.frame-1 .dot-1{margin-top: 0em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-2 .dot-2,.nyan-stars .star.frame-3 .dot-2{margin-top: 1em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-2 .dot-3,.nyan-stars .star.frame-3 .dot-3{margin-top: -1em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-2 .dot-4,.nyan-stars .star.frame-3 .dot-4{margin-top: 0em;
+        margin-left: 1em;
+        display: block;}
+.nyan-stars .star.frame-2 .dot-5,.nyan-stars .star.frame-3 .dot-5{margin-top: 0em;
+        margin-left: -1em;
+        display: block;}
+.nyan-stars .star.frame-3 .dot-6,.nyan-stars .star.frame-4 .dot-6{margin-top: 2em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-3 .dot-7,.nyan-stars .star.frame-4 .dot-7{margin-top: -2em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-3 .dot-8,.nyan-stars .star.frame-4 .dot-8{margin-top: 0em;
+        margin-left: 2em;
+        display: block;}
+.nyan-stars .star.frame-3 .dot-9,.nyan-stars .star.frame-4 .dot-9{margin-top: 0em;
+        margin-left: -2em;
+        display: block;}
+.nyan-stars .star.frame-4 .dot-1,.nyan-stars .star.frame-5 .dot-1,.nyan-stars .star.frame-6 .dot-1{margin-top: 3em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-4 .dot-2,.nyan-stars .star.frame-5 .dot-2,.nyan-stars .star.frame-6 .dot-2{margin-top: -3em;
+        margin-left: 0em;
+        display: block;}
+.nyan-stars .star.frame-4 .dot-3,.nyan-stars .star.frame-5 .dot-3,.nyan-stars .star.frame-6 .dot-3{margin-top: 0em;
+        margin-left: 3em;
+        display: block;}
+.nyan-stars .star.frame-4 .dot-4,.nyan-stars .star.frame-5 .dot-4,.nyan-stars .star.frame-6 .dot-4{margin-top: 0em;
+        margin-left: -3em;
+        display: block;}
+.nyan-stars .star.frame-5 .dot-5{margin-top: 2em;
+        margin-left: 2em;
+        display: block;}
+.nyan-stars .star.frame-5 .dot-6{margin-top: 2em;
+        margin-left: -2em;
+        display: block;}
+.nyan-stars .star.frame-5 .dot-7{margin-top: -2em;
+        margin-left: 2em;
+        display: block;}
+.nyan-stars .star.frame-5 .dot-8{margin-top: -2em;
+        margin-left: -2em;
+        display: block;}
+
+/* A single SVG supplies the six visible bands even if animation is disabled. */
+.nyan-trail{position:absolute;right:72%;top:16%;width:680px;height:66%;display:block;overflow:hidden}
+.stripe-scroll{animation:nyan-stripes .72s linear infinite}
+@keyframes nyan-stripes{to{transform:translateX(-104px)}}
